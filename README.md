@@ -60,7 +60,7 @@ python skills/soil-remediation-microbiome-diagnostics/scripts/run_diagnostics.py
 
 ## GitHub Pages
 
-网站位于 `docs/`，不依赖服务端。仓库已包含 `.github/workflows/pages.yml`。在 GitHub 仓库的 **Settings → Pages** 中把 Source 设为 **GitHub Actions**，推送到 `main` 后会自动发布。
+网站位于 `docs/`，不依赖服务端。GitHub Pages 当前从 `main` 分支的 `/docs` 目录直接构建发布。
 
 本地预览：
 
