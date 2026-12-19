@@ -1,0 +1,656 @@
+{
+  "project_title": "湿地土壤微生物群落诊断：从盐渍化/生境差异到生态恢复监测",
+  "data_provenance": {
+    "study": "An et al. (2019), Soil bacterial community structure in Chinese wetlands",
+    "journal": "Geoderma 337: 290–299",
+    "doi": "10.1016/j.geoderma.2018.09.035",
+    "source": "Official microeco tutorial dataset",
+    "tutorial_commit": "2df9bbccb70694230d83fbfbb9447a466beee13d"
+  },
+  "sample_summary": {
+    "n_samples": 90,
+    "groups": {
+      "IW": 30,
+      "CW": 30,
+      "TW": 30
+    },
+    "raw_features": 13628,
+    "filtered_features": 2046,
+    "rarefied_features": 2046,
+    "rarefaction_depth": 5900,
+    "sequencing_depth_range": [
+      10364,
+      37374
+    ]
+  },
+  "quality_checks": {
+    "input_shapes": {
+      "otus": 13628,
+      "samples": 90,
+      "taxonomy_rows": 13628,
+      "environment_rows_matched": 90
+    },
+    "sample_ids_match": true,
+    "feature_ids_match": true,
+    "missing_environment_values": 0,
+    "minimum_sequencing_depth": 10364,
+    "maximum_sequencing_depth": 37374,
+    "group_sizes": {
+      "IW": 30,
+      "CW": 30,
+      "TW": 30
+    },
+    "group_salinity_crosstab": {
+      "Non-saline soil": {
+        "CW": 0,
+        "IW": 30,
+        "TW": 0
+      },
+      "Saline soil": {
+        "CW": 30,
+        "IW": 0,
+        "TW": 30
+      }
+    },
+    "flags": [
+      "Salinity is perfectly determined by habitat group (IW non-saline; CW/TW saline); salinity and habitat effects cannot be separated.",
+      "Sampling region (Type) is nested within habitat group; regional climate differences may contribute.",
+      "Several soil variables are highly collinear; db-RDA coefficients must not be interpreted as independent effects."
+    ],
+    "kingdom_counts": {
+      "k__Bacteria": 13173,
+      "Unassigned": 298,
+      "k__Archaea": 157
+    },
+    "removed_non_target_kingdom_features": 298,
+    "filtering": {
+      "thresholds": {
+        "kingdoms": [
+          "k__Bacteria",
+          "k__Archaea"
+        ],
+        "min_total_relative_abundance": 0.0001,
+        "min_occurrence_fraction": 0.1,
+        "rarefaction_depth": 5900,
+        "seed": 20261219
+      },
+      "features_before_filter": 13330,
+      "features_after_filter": 2046,
+      "features_removed": 11284
+    },
+    "rarefaction": {
+      "depth": 5900,
+      "seed": 20261219,
+      "sampling": "without replacement",
+      "features_after_rarefaction": 2046,
+      "samples_after_rarefaction": 90,
+      "all_sample_sums_equal_depth": true
+    },
+    "high_environment_collinearity_pairs": [
+      {
+        "variable_1": "TOC",
+        "variable_2": "TN",
+        "spearman_rho": 0.955296255706887
+      }
+    ],
+    "figure_outputs": [
+      "fig1_alpha_diversity",
+      "fig2_phylum_composition",
+      "fig3_beta_pcoa",
+      "fig4_differential_genera",
+      "fig5_environment_mantel",
+      "fig6_db_rda"
+    ],
+    "workflow_status": "completed"
+  },
+  "alpha_kruskal": [
+    {
+      "metric": "Observed",
+      "test": "Kruskal-Wallis",
+      "statistic": 12.708466148577402,
+      "p_value": 0.0017393686537199814,
+      "n_samples": 90,
+      "groups": 3,
+      "fdr": 0.006957474614879926
+    },
+    {
+      "metric": "Shannon",
+      "test": "Kruskal-Wallis",
+      "statistic": 2.6565079365079214,
+      "p_value": 0.2649394503751379,
+      "n_samples": 90,
+      "groups": 3,
+      "fdr": 0.5298789007502758
+    },
+    {
+      "metric": "Simpson",
+      "test": "Kruskal-Wallis",
+      "statistic": 0.25474969474976206,
+      "p_value": 0.8804035937604723,
+      "n_samples": 90,
+      "groups": 3,
+      "fdr": 0.8804035937604723
+    },
+    {
+      "metric": "Pielou",
+      "test": "Kruskal-Wallis",
+      "statistic": 0.6052258852258774,
+      "p_value": 0.738885031939977,
+      "n_samples": 90,
+      "groups": 3,
+      "fdr": 0.8804035937604723
+    }
+  ],
+  "alpha_pairwise": [
+    {
+      "metric": "Observed",
+      "contrast": "IW vs CW",
+      "first_group": "IW",
+      "second_group": "CW",
+      "test": "Mann-Whitney U",
+      "statistic": 251.5,
+      "rank_biserial": -0.4411111111111111,
+      "direction": "CW > IW",
+      "p_value": 0.0034158814568325895,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.005123822185248884
+    },
+    {
+      "metric": "Observed",
+      "contrast": "IW vs TW",
+      "first_group": "IW",
+      "second_group": "TW",
+      "test": "Mann-Whitney U",
+      "statistic": 241.5,
+      "rank_biserial": -0.4633333333333334,
+      "direction": "TW > IW",
+      "p_value": 0.0021029890819770276,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.005123822185248884
+    },
+    {
+      "metric": "Observed",
+      "contrast": "CW vs TW",
+      "first_group": "CW",
+      "second_group": "TW",
+      "test": "Mann-Whitney U",
+      "statistic": 378.5,
+      "rank_biserial": -0.15888888888888886,
+      "direction": "TW > CW",
+      "p_value": 0.29381177601195063,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.29381177601195063
+    },
+    {
+      "metric": "Shannon",
+      "contrast": "IW vs CW",
+      "first_group": "IW",
+      "second_group": "CW",
+      "test": "Mann-Whitney U",
+      "statistic": 381.0,
+      "rank_biserial": -0.15333333333333332,
+      "direction": "CW > IW",
+      "p_value": 0.31118764341027494,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.4667814651154124
+    },
+    {
+      "metric": "Shannon",
+      "contrast": "IW vs TW",
+      "first_group": "IW",
+      "second_group": "TW",
+      "test": "Mann-Whitney U",
+      "statistic": 345.0,
+      "rank_biserial": -0.23333333333333328,
+      "direction": "TW > IW",
+      "p_value": 0.12235292584474146,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.3670587775342244
+    },
+    {
+      "metric": "Shannon",
+      "contrast": "CW vs TW",
+      "first_group": "CW",
+      "second_group": "TW",
+      "test": "Mann-Whitney U",
+      "statistic": 401.0,
+      "rank_biserial": -0.10888888888888892,
+      "direction": "TW > CW",
+      "p_value": 0.47334655725844954,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.4733465572584496
+    },
+    {
+      "metric": "Simpson",
+      "contrast": "IW vs CW",
+      "first_group": "IW",
+      "second_group": "CW",
+      "test": "Mann-Whitney U",
+      "statistic": 404.0,
+      "rank_biserial": -0.10222222222222221,
+      "direction": "CW > IW",
+      "p_value": 0.501143667603293,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.9823070530800847
+    },
+    {
+      "metric": "Simpson",
+      "contrast": "IW vs TW",
+      "first_group": "IW",
+      "second_group": "TW",
+      "test": "Mann-Whitney U",
+      "statistic": 440.0,
+      "rank_biserial": -0.022222222222222254,
+      "direction": "TW > IW",
+      "p_value": 0.8883028421533887,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.9823070530800847
+    },
+    {
+      "metric": "Simpson",
+      "contrast": "CW vs TW",
+      "first_group": "CW",
+      "second_group": "TW",
+      "test": "Mann-Whitney U",
+      "statistic": 448.0,
+      "rank_biserial": -0.004444444444444473,
+      "direction": "TW > CW",
+      "p_value": 0.9823070530800847,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.9823070530800847
+    },
+    {
+      "metric": "Pielou",
+      "contrast": "IW vs CW",
+      "first_group": "IW",
+      "second_group": "CW",
+      "test": "Mann-Whitney U",
+      "statistic": 435.0,
+      "rank_biserial": -0.033333333333333326,
+      "direction": "CW > IW",
+      "p_value": 0.8302552839111963,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.8302552839111964
+    },
+    {
+      "metric": "Pielou",
+      "contrast": "IW vs TW",
+      "first_group": "IW",
+      "second_group": "TW",
+      "test": "Mann-Whitney U",
+      "statistic": 409.0,
+      "rank_biserial": -0.09111111111111114,
+      "direction": "TW > IW",
+      "p_value": 0.5493267842679926,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.823990176401989
+    },
+    {
+      "metric": "Pielou",
+      "contrast": "CW vs TW",
+      "first_group": "CW",
+      "second_group": "TW",
+      "test": "Mann-Whitney U",
+      "statistic": 401.0,
+      "rank_biserial": -0.10888888888888892,
+      "direction": "TW > CW",
+      "p_value": 0.47334655725844954,
+      "n_first": 30,
+      "n_second": 30,
+      "fdr_within_metric": 0.823990176401989
+    }
+  ],
+  "beta": {
+    "pcoa_explained": {
+      "axis1": 0.15570185089918775,
+      "axis2": 0.12457414814270135
+    },
+    "permanova": {
+      "test": "PERMANOVA",
+      "groups": 3,
+      "samples": 90,
+      "permutations": 999,
+      "pseudo_f": 13.094893319928133,
+      "r2": 0.23137941520453706,
+      "p_value": 0.001
+    },
+    "permdist": {
+      "test": "PERMDISP",
+      "groups": 3,
+      "samples": 90,
+      "permutations": 999,
+      "pseudo_f": 5.9718863044501616,
+      "p_value": 0.007,
+      "mean_distance_to_centroid": {
+        "CW": 0.49932999660536825,
+        "IW": 0.512436194858163,
+        "TW": 0.4542415596788956
+      }
+    },
+    "pairwise": [
+      {
+        "contrast": "IW vs CW",
+        "n_first": 30,
+        "n_second": 30,
+        "permanova_pseudo_f": 13.738096884595844,
+        "permanova_r2": 0.19150350345502118,
+        "permanova_p": 0.001,
+        "permdist_pseudo_f": 0.6375358800758566,
+        "permdist_p": 0.366,
+        "permanova_fdr": 0.001,
+        "permdist_fdr": 0.36599999999999994
+      },
+      {
+        "contrast": "IW vs TW",
+        "n_first": 30,
+        "n_second": 30,
+        "permanova_pseudo_f": 12.544926261004177,
+        "permanova_r2": 0.17782889466196466,
+        "permanova_p": 0.001,
+        "permdist_pseudo_f": 11.579658809796474,
+        "permdist_p": 0.001,
+        "permanova_fdr": 0.001,
+        "permdist_fdr": 0.003
+      },
+      {
+        "contrast": "CW vs TW",
+        "n_first": 30,
+        "n_second": 30,
+        "permanova_pseudo_f": 12.941124264815757,
+        "permanova_r2": 0.18242062553883273,
+        "permanova_p": 0.001,
+        "permdist_pseudo_f": 5.430146587856534,
+        "permdist_p": 0.03,
+        "permanova_fdr": 0.001,
+        "permdist_fdr": 0.045
+      }
+    ]
+  },
+  "differential_taxa": {
+    "phylum_significant_fdr_0_05": 13,
+    "genus_significant_fdr_0_05": 73
+  },
+  "environment": {
+    "mantel": [
+      {
+        "variable": "Temperature",
+        "mantel_r": 0.4451915745362302,
+        "p_value": 0.001,
+        "permutations": 999,
+        "distance_metric_community": "Bray-Curtis",
+        "distance_metric_environment": "Euclidean (standardized)",
+        "fdr": 0.0015000000000000002
+      },
+      {
+        "variable": "pH",
+        "mantel_r": 0.40257814820163684,
+        "p_value": 0.001,
+        "permutations": 999,
+        "distance_metric_community": "Bray-Curtis",
+        "distance_metric_environment": "Euclidean (standardized)",
+        "fdr": 0.0015000000000000002
+      },
+      {
+        "variable": "Conductivity",
+        "mantel_r": 0.2667922323897777,
+        "p_value": 0.001,
+        "permutations": 999,
+        "distance_metric_community": "Bray-Curtis",
+        "distance_metric_environment": "Euclidean (standardized)",
+        "fdr": 0.0015000000000000002
+      },
+      {
+        "variable": "Precipitation",
+        "mantel_r": 0.24993190362570253,
+        "p_value": 0.001,
+        "permutations": 999,
+        "distance_metric_community": "Bray-Curtis",
+        "distance_metric_environment": "Euclidean (standardized)",
+        "fdr": 0.0015000000000000002
+      },
+      {
+        "variable": "Altitude",
+        "mantel_r": 0.2160346386011821,
+        "p_value": 0.001,
+        "permutations": 999,
+        "distance_metric_community": "Bray-Curtis",
+        "distance_metric_environment": "Euclidean (standardized)",
+        "fdr": 0.0015000000000000002
+      },
+      {
+        "variable": "TN",
+        "mantel_r": 0.15206008060655363,
+        "p_value": 0.002,
+        "permutations": 999,
+        "distance_metric_community": "Bray-Curtis",
+        "distance_metric_environment": "Euclidean (standardized)",
+        "fdr": 0.0025714285714285717
+      },
+      {
+        "variable": "TOC",
+        "mantel_r": 0.1500469370319654,
+        "p_value": 0.001,
+        "permutations": 999,
+        "distance_metric_community": "Bray-Curtis",
+        "distance_metric_environment": "Euclidean (standardized)",
+        "fdr": 0.0015000000000000002
+      },
+      {
+        "variable": "NO3",
+        "mantel_r": 0.08980634076240429,
+        "p_value": 0.015,
+        "permutations": 999,
+        "distance_metric_community": "Bray-Curtis",
+        "distance_metric_environment": "Euclidean (standardized)",
+        "fdr": 0.016875
+      },
+      {
+        "variable": "NH4",
+        "mantel_r": -0.06688585728846748,
+        "p_value": 0.946,
+        "permutations": 999,
+        "distance_metric_community": "Bray-Curtis",
+        "distance_metric_environment": "Euclidean (standardized)",
+        "fdr": 0.946
+      }
+    ],
+    "dbrda": {
+      "test": "distance-based RDA on positive PCoA axes",
+      "samples": 90,
+      "predictors": 9,
+      "permutations": 999,
+      "r2": 0.41415776001905874,
+      "adjusted_r2": 0.34825050802120283,
+      "pseudo_f": 6.283948237327999,
+      "p_value": 0.001,
+      "axis_explained_fraction_of_fitted": {
+        "axis1": 0.34852045914491986,
+        "axis2": 0.2641119284571446
+      }
+    },
+    "group_tests": [
+      {
+        "variable": "Altitude",
+        "test": "Kruskal-Wallis",
+        "statistic": 79.2232625609917,
+        "p_value": 6.26451012778464e-18,
+        "n_samples": 90,
+        "fdr": 5.638059115006176e-17
+      },
+      {
+        "variable": "Temperature",
+        "test": "Kruskal-Wallis",
+        "statistic": 66.50862958960016,
+        "p_value": 3.612722344195e-15,
+        "n_samples": 90,
+        "fdr": 1.62572505488775e-14
+      },
+      {
+        "variable": "Conductivity",
+        "test": "Kruskal-Wallis",
+        "statistic": 54.259811717318044,
+        "p_value": 1.6505610448027305e-12,
+        "n_samples": 90,
+        "fdr": 4.951683134408192e-12
+      },
+      {
+        "variable": "Precipitation",
+        "test": "Kruskal-Wallis",
+        "statistic": 45.02433562126012,
+        "p_value": 1.671435970127146e-10,
+        "n_samples": 90,
+        "fdr": 3.7607309327860784e-10
+      },
+      {
+        "variable": "pH",
+        "test": "Kruskal-Wallis",
+        "statistic": 12.774129140254077,
+        "p_value": 0.0016831898424132486,
+        "n_samples": 90,
+        "fdr": 0.0030297417163438474
+      },
+      {
+        "variable": "NO3",
+        "test": "Kruskal-Wallis",
+        "statistic": 7.4706855117347875,
+        "p_value": 0.023864989801458705,
+        "n_samples": 90,
+        "fdr": 0.035797484702188055
+      },
+      {
+        "variable": "TN",
+        "test": "Kruskal-Wallis",
+        "statistic": 6.750259989166032,
+        "p_value": 0.034213670430750985,
+        "n_samples": 90,
+        "fdr": 0.04398900483953698
+      },
+      {
+        "variable": "NH4",
+        "test": "Kruskal-Wallis",
+        "statistic": 5.146666666666647,
+        "p_value": 0.07628085166459225,
+        "n_samples": 90,
+        "fdr": 0.08581595812266629
+      },
+      {
+        "variable": "TOC",
+        "test": "Kruskal-Wallis",
+        "statistic": 3.3853548781859715,
+        "p_value": 0.1840261449968769,
+        "n_samples": 90,
+        "fdr": 0.1840261449968769
+      }
+    ],
+    "high_collinearity_pairs": [
+      {
+        "variable_1": "TOC",
+        "variable_2": "TN",
+        "spearman_rho": 0.955296255706887
+      }
+    ]
+  },
+  "top_phylum_by_group": [
+    {
+      "level": "Phylum",
+      "group": "CW",
+      "group_label": "Coastal wetland (CW)",
+      "salinity": "Saline soil",
+      "taxon": "Proteobacteria",
+      "mean_proportion": 0.4012429378531074,
+      "sd_proportion": 0.0903369526093978,
+      "n": 30
+    },
+    {
+      "level": "Phylum",
+      "group": "CW",
+      "group_label": "Coastal wetland (CW)",
+      "salinity": "Saline soil",
+      "taxon": "Chloroflexi",
+      "mean_proportion": 0.11867796610169494,
+      "sd_proportion": 0.06424954506955509,
+      "n": 30
+    },
+    {
+      "level": "Phylum",
+      "group": "CW",
+      "group_label": "Coastal wetland (CW)",
+      "salinity": "Saline soil",
+      "taxon": "Firmicutes",
+      "mean_proportion": 0.11516949152542375,
+      "sd_proportion": 0.10687402016761319,
+      "n": 30
+    },
+    {
+      "level": "Phylum",
+      "group": "IW",
+      "group_label": "Inland wetland (IW)",
+      "salinity": "Non-saline soil",
+      "taxon": "Proteobacteria",
+      "mean_proportion": 0.2447909604519774,
+      "sd_proportion": 0.06289431077210962,
+      "n": 30
+    },
+    {
+      "level": "Phylum",
+      "group": "IW",
+      "group_label": "Inland wetland (IW)",
+      "salinity": "Non-saline soil",
+      "taxon": "Acidobacteria",
+      "mean_proportion": 0.2209491525423729,
+      "sd_proportion": 0.06220738851078067,
+      "n": 30
+    },
+    {
+      "level": "Phylum",
+      "group": "IW",
+      "group_label": "Inland wetland (IW)",
+      "salinity": "Non-saline soil",
+      "taxon": "Chloroflexi",
+      "mean_proportion": 0.18112429378531072,
+      "sd_proportion": 0.08370852658080159,
+      "n": 30
+    },
+    {
+      "level": "Phylum",
+      "group": "TW",
+      "group_label": "Tibetan Plateau wetland (TW)",
+      "salinity": "Saline soil",
+      "taxon": "Proteobacteria",
+      "mean_proportion": 0.34538418079096045,
+      "sd_proportion": 0.0626774777908127,
+      "n": 30
+    },
+    {
+      "level": "Phylum",
+      "group": "TW",
+      "group_label": "Tibetan Plateau wetland (TW)",
+      "salinity": "Saline soil",
+      "taxon": "Bacteroidetes",
+      "mean_proportion": 0.19868361581920907,
+      "sd_proportion": 0.07666164983533298,
+      "n": 30
+    },
+    {
+      "level": "Phylum",
+      "group": "TW",
+      "group_label": "Tibetan Plateau wetland (TW)",
+      "salinity": "Saline soil",
+      "taxon": "Actinobacteria",
+      "mean_proportion": 0.10855367231638419,
+      "sd_proportion": 0.06995555374106531,
+      "n": 30
+    }
+  ]
+}

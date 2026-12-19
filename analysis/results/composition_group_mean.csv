@@ -1,0 +1,67 @@
+﻿level,group,group_label,salinity,taxon,mean_proportion,sd_proportion,n
+Phylum,IW,Inland wetland (IW),Non-saline soil,Proteobacteria,0.2447909604519774,0.06289431077210962,30
+Phylum,IW,Inland wetland (IW),Non-saline soil,Chloroflexi,0.18112429378531072,0.08370852658080159,30
+Phylum,IW,Inland wetland (IW),Non-saline soil,Bacteroidetes,0.06527683615819209,0.05830808735512216,30
+Phylum,IW,Inland wetland (IW),Non-saline soil,Acidobacteria,0.2209491525423729,0.06220738851078067,30
+Phylum,IW,Inland wetland (IW),Non-saline soil,Actinobacteria,0.09856497175141242,0.04704958870416345,30
+Phylum,IW,Inland wetland (IW),Non-saline soil,Firmicutes,0.03502824858757062,0.04014289460548557,30
+Phylum,IW,Inland wetland (IW),Non-saline soil,Verrucomicrobia,0.06496045197740113,0.05711556447539464,30
+Phylum,IW,Inland wetland (IW),Non-saline soil,Gemmatimonadetes,0.03749717514124294,0.034260735885622326,30
+Phylum,IW,Inland wetland (IW),Non-saline soil,Planctomycetes,0.012242937853107348,0.012191100648152715,30
+Phylum,IW,Inland wetland (IW),Non-saline soil,Other,0.03956497175141242,0.01459160050048125,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Proteobacteria,0.4012429378531074,0.0903369526093978,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Chloroflexi,0.11867796610169494,0.06424954506955509,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Bacteroidetes,0.10297175141242938,0.05973085701098243,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Acidobacteria,0.06915819209039548,0.030586836285397094,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Actinobacteria,0.10257627118644069,0.04441722721203207,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Firmicutes,0.11516949152542375,0.10687402016761319,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Verrucomicrobia,0.014915254237288133,0.00833835580882868,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Gemmatimonadetes,0.019451977401129947,0.015935727337833053,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Planctomycetes,0.014757062146892654,0.013475995671105247,30
+Phylum,CW,Coastal wetland (CW),Saline soil,Other,0.041079096045197744,0.026736438842884316,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Proteobacteria,0.34538418079096045,0.0626774777908127,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Chloroflexi,0.10232203389830508,0.07419970479817709,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Bacteroidetes,0.19868361581920907,0.07666164983533298,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Acidobacteria,0.07572316384180791,0.034650299596240865,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Actinobacteria,0.10855367231638419,0.06995555374106531,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Firmicutes,0.0641186440677966,0.03427887336826167,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Verrucomicrobia,0.027005649717514124,0.011936603690702348,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Gemmatimonadetes,0.019429378531073446,0.015490442377694664,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Planctomycetes,0.011875706214689264,0.007577268527146925,30
+Phylum,TW,Tibetan Plateau wetland (TW),Saline soil,Other,0.04690395480225988,0.017866963627115234,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Unclassified,0.721677966101695,0.09497232931619501,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Clostridium sensu stricto 13,0.006711864406779662,0.003680845495588329,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Sphingomonas,0.015672316384180793,0.02127058606725169,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Thiobacillus,0.004101694915254237,0.00682123431174926,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Bacillus,0.007248587570621469,0.01968818953702709,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Arthrobacter,0.00968361581920904,0.017116169123585545,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Candidatus Solibacter,0.02579096045197739,0.029939994979221028,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Flavobacterium,0.001344632768361582,0.003330555195831058,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Blastocatella,0.015468926553672314,0.020762297176566243,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Illumatobacter,0.0018813559322033895,0.0023696855828072736,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Gillisia,0.0005875706214689267,0.00147540121716564,30
+Genus,IW,Inland wetland (IW),Non-saline soil,Other,0.18983050847457608,0.06640048462801044,30
+Genus,CW,Coastal wetland (CW),Saline soil,Unclassified,0.5933333333333334,0.13119309552704028,30
+Genus,CW,Coastal wetland (CW),Saline soil,Clostridium sensu stricto 13,0.04378531073446327,0.09255520998747334,30
+Genus,CW,Coastal wetland (CW),Saline soil,Sphingomonas,0.006124293785310735,0.004583459370341223,30
+Genus,CW,Coastal wetland (CW),Saline soil,Thiobacillus,0.008949152542372883,0.010142903094996242,30
+Genus,CW,Coastal wetland (CW),Saline soil,Bacillus,0.018361581920903956,0.013232422158206148,30
+Genus,CW,Coastal wetland (CW),Saline soil,Arthrobacter,0.003169491525423729,0.005757062242485316,30
+Genus,CW,Coastal wetland (CW),Saline soil,Candidatus Solibacter,0.000977401129943503,0.0005866013525245995,30
+Genus,CW,Coastal wetland (CW),Saline soil,Flavobacterium,0.006909604519774012,0.009925145883272169,30
+Genus,CW,Coastal wetland (CW),Saline soil,Blastocatella,0.0040169491525423725,0.0020972738704196922,30
+Genus,CW,Coastal wetland (CW),Saline soil,Illumatobacter,0.00588135593220339,0.005686425652873979,30
+Genus,CW,Coastal wetland (CW),Saline soil,Gillisia,0.014909604519774007,0.03968799462458752,30
+Genus,CW,Coastal wetland (CW),Saline soil,Other,0.2935819209039546,0.13065243438395452,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Unclassified,0.5393446327683616,0.0941493239656473,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Clostridium sensu stricto 13,0.0016666666666666666,0.0018545957966674836,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Sphingomonas,0.030124293785310733,0.02660731904210109,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Thiobacillus,0.03070621468926553,0.03494832214742411,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Bacillus,0.01806214689265537,0.004246205306385214,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Arthrobacter,0.02123163841807909,0.047280183703110525,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Candidatus Solibacter,0.002033898305084746,0.0024545517750272482,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Flavobacterium,0.019463276836158186,0.0377391585789905,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Blastocatella,0.007757062146892656,0.006747980235968509,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Illumatobacter,0.01923728813559322,0.03332548603836278,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Gillisia,0.011192090395480225,0.033266332363228714,30
+Genus,TW,Tibetan Plateau wetland (TW),Saline soil,Other,0.2991807909604516,0.0654551860993548,30

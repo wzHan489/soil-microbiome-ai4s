@@ -1,0 +1,9 @@
+{
+  "test": "PERMANOVA",
+  "groups": 3,
+  "samples": 90,
+  "permutations": 999,
+  "pseudo_f": 13.094893319928133,
+  "r2": 0.23137941520453706,
+  "p_value": 0.001
+}

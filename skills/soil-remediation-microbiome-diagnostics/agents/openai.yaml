@@ -1,0 +1,4 @@
+interface:
+  display_name: "Soil Remediation Microbiome Diagnostics"
+  short_description: "Soil microbiome workflow and evidence diagnostics"
+  default_prompt: "Use $soil-remediation-microbiome-diagnostics to analyze this soil amplicon dataset and prepare an evidence-based report."

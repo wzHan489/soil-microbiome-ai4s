@@ -1,0 +1,13 @@
+{
+  "test": "PERMDISP",
+  "groups": 3,
+  "samples": 90,
+  "permutations": 999,
+  "pseudo_f": 5.9718863044501616,
+  "p_value": 0.007,
+  "mean_distance_to_centroid": {
+    "CW": 0.49932999660536825,
+    "IW": 0.512436194858163,
+    "TW": 0.4542415596788956
+  }
+}

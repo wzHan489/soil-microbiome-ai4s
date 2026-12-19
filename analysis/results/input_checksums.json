@@ -1,0 +1,18 @@
+{
+  "otu_table": {
+    "path": "data/raw/otu_table_16S.RData",
+    "sha256": "c95bad204921216436d7c769772c0d63b8900d2bbd9395fad9ef1634992e6f53"
+  },
+  "sample_metadata": {
+    "path": "data/raw/sample_info_16S.RData",
+    "sha256": "0cc1b309266391c31d5d1e153ac5cb63c6ddcf6c2ba3d59811fc01ac8563c10e"
+  },
+  "taxonomy": {
+    "path": "data/raw/taxonomy_table_16S.RData",
+    "sha256": "3305a93a7cf4c1d4f80450a4b261413f45ad91714da5d7d255e673d6b6189efe"
+  },
+  "environment": {
+    "path": "data/raw/env_data_16S.RData",
+    "sha256": "fb31b6cfaf3dc901373936396c4a3b61ad708e3efbda11c65bff42c7e7ce7977"
+  }
+}

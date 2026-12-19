@@ -1,0 +1,80 @@
+{
+  "input_shapes": {
+    "otus": 13628,
+    "samples": 90,
+    "taxonomy_rows": 13628,
+    "environment_rows_matched": 90
+  },
+  "sample_ids_match": true,
+  "feature_ids_match": true,
+  "missing_environment_values": 0,
+  "minimum_sequencing_depth": 10364,
+  "maximum_sequencing_depth": 37374,
+  "group_sizes": {
+    "IW": 30,
+    "CW": 30,
+    "TW": 30
+  },
+  "group_salinity_crosstab": {
+    "Non-saline soil": {
+      "CW": 0,
+      "IW": 30,
+      "TW": 0
+    },
+    "Saline soil": {
+      "CW": 30,
+      "IW": 0,
+      "TW": 30
+    }
+  },
+  "flags": [
+    "Salinity is perfectly determined by habitat group (IW non-saline; CW/TW saline); salinity and habitat effects cannot be separated.",
+    "Sampling region (Type) is nested within habitat group; regional climate differences may contribute.",
+    "Several soil variables are highly collinear; db-RDA coefficients must not be interpreted as independent effects."
+  ],
+  "kingdom_counts": {
+    "k__Bacteria": 13173,
+    "Unassigned": 298,
+    "k__Archaea": 157
+  },
+  "removed_non_target_kingdom_features": 298,
+  "filtering": {
+    "thresholds": {
+      "kingdoms": [
+        "k__Bacteria",
+        "k__Archaea"
+      ],
+      "min_total_relative_abundance": 0.0001,
+      "min_occurrence_fraction": 0.1,
+      "rarefaction_depth": 5900,
+      "seed": 20261219
+    },
+    "features_before_filter": 13330,
+    "features_after_filter": 2046,
+    "features_removed": 11284
+  },
+  "rarefaction": {
+    "depth": 5900,
+    "seed": 20261219,
+    "sampling": "without replacement",
+    "features_after_rarefaction": 2046,
+    "samples_after_rarefaction": 90,
+    "all_sample_sums_equal_depth": true
+  },
+  "high_environment_collinearity_pairs": [
+    {
+      "variable_1": "TOC",
+      "variable_2": "TN",
+      "spearman_rho": 0.955296255706887
+    }
+  ],
+  "figure_outputs": [
+    "fig1_alpha_diversity",
+    "fig2_phylum_composition",
+    "fig3_beta_pcoa",
+    "fig4_differential_genera",
+    "fig5_environment_mantel",
+    "fig6_db_rda"
+  ],
+  "workflow_status": "completed"
+}

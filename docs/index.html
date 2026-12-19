@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>土壤微生物组诊断 | AI4S × 土壤修复</title>
+    <meta
+      name="description"
+      content="基于 microeco 公开中国湿地土壤 16S 扩增子数据的可复现分析、交互可视化与土壤生态修复监测解读。"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script
+      defer
+      src="https://cdn.plot.ly/plotly-2.35.2.min.js"
+      charset="utf-8"
+    ></script>
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Soil Microbiome Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#overview">概览</a>
+        <a href="#workflow">工作流</a>
+        <a href="#dashboard">交互分析</a>
+        <a href="#evidence">结论与边界</a>
+        <a href="#reproduce">复现</a>
+      </nav>
+      <a class="nav-cta" href="#dashboard">查看交互结果</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <p class="eyebrow">AI4S · SOIL REMEDIATION · AMPLICON ANALYSIS</p>
+          <h1>
+            从90个土壤样本中，
+            <span>识别微生物群落的诊断信号</span>
+          </h1>
+          <p class="hero-lead">
+            本项目将 microeco 公开的中国湿地土壤 16S 数据沉淀为可复用
+            SKILL，并实际调用它完成预处理、多样性、群落结构、差异类群和环境驱动分析。
+            目标不是夸大修复效果，而是建立土壤生态修复监测中可复现、可审计的基线。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#dashboard">进入交互分析</a>
+            <a
+              class="button button-secondary"
+              href="https://github.com/ChiLiubio/microeco_tutorial"
+              target="_blank"
+              rel="noreferrer"
+              >查看官方数据源</a
+            >
+          </div>
+          <div class="hero-tags" aria-label="项目标签">
+            <span>16S rRNA</span><span>Bray-Curtis</span><span>PERMANOVA</span
+            ><span>db-RDA</span><span>Mantel</span><span>GitHub Pages</span>
+          </div>
+        </div>
+
+        <aside class="question-card">
+          <p class="card-kicker">真实科研问题</p>
+          <h2>盐渍化背景下的土壤微生物群落如何变化？</h2>
+          <p>
+            比较内陆、滨海与青藏高原湿地土壤，识别群落结构、丰富度和环境关联的差异，
+            为后续土壤盐渍化/生态修复监测筛选候选指标。
+          </p>
+          <div class="question-rule"></div>
+          <dl>
+            <div>
+              <dt>设计限制</dt>
+              <dd>盐度由生境组完全决定，不能与生境效应独立拆分</dd>
+            </div>
+            <div>
+              <dt>证据等级</dt>
+              <dd>观察性、关联性证据；不主张微生物“去除”污染物</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="metric-strip" aria-label="关键指标">
+        <article class="metric">
+          <span class="metric-label">样本 / 分组</span>
+          <strong>90</strong>
+          <p>IW、CW、TW 各 30 个样本</p>
+        </article>
+        <article class="metric">
+          <span class="metric-label">过滤后 OTU</span>
+          <strong>2,046</strong>
+          <p>从 13,628 个原始 OTU 收敛</p>
+        </article>
+        <article class="metric">
+          <span class="metric-label">PERMANOVA</span>
+          <strong>R² = 0.231</strong>
+          <p>p = 0.001；群落分组差异显著</p>
+        </article>
+        <article class="metric">
+          <span class="metric-label">db-RDA</span>
+          <strong>R² = 0.414</strong>
+          <p>校正 R² = 0.348；置换 p = 0.001</p>
+        </article>
+      </section>
+
+      <section class="section two-column-section" id="findings">
+        <div class="section-heading">
+          <p class="eyebrow">CORE FINDINGS</p>
+          <h2>四条可以追溯到统计输出的结论</h2>
+          <p>
+            每条结论都连接到输出表或图，并明确区分“观察到的差异”与“可以作出的解释”。
+          </p>
+        </div>
+        <div class="findings-grid">
+          <article class="finding-card finding-green">
+            <span class="finding-index">01</span>
+            <h3>丰富度变化，但均匀度保持稳定</h3>
+            <p>
+              Observed richness 在三组间显著不同（Kruskal-Wallis H = 12.7，p = 0.0017，
+              FDR = 0.0070）；IW 低于 CW 和 TW。Shannon、Simpson 与 Pielou
+              指数均未达到显著。
+            </p>
+            <a href="assets/fig1_alpha_diversity.svg" target="_blank">查看 Alpha 图</a>
+          </article>
+          <article class="finding-card finding-orange">
+            <span class="finding-index">02</span>
+            <h3>群落结构分离，但组内离散度也不同</h3>
+            <p>
+              Bray-Curtis PERMANOVA 显示生境组显著分离（R² = 0.231，p = 0.001），
+              PERMDISP 同样显著（p = 0.007）。因此不能将差异仅解释为“中心位置移动”。
+            </p>
+            <a href="assets/fig3_beta_pcoa.svg" target="_blank">查看 PCoA 图</a>
+          </article>
+          <article class="finding-card finding-blue">
+            <span class="finding-index">03</span>
+            <h3>类群变化呈现明显的生境选择性</h3>
+            <p>
+              13 个门和 73 个属通过 BH-FDR：Pedobacter 在 TW 更高，Sulfurovum
+              与 Marinicella 在 CW 更高，Bryobacter 在 IW 更高。它们是监测候选物，
+              不是已被证明的因果生物标志物。
+            </p>
+            <a href="assets/fig4_differential_genera.svg" target="_blank">查看差异属图</a>
+          </article>
+          <article class="finding-card finding-purple">
+            <span class="finding-index">04</span>
+            <h3>环境梯度与群落周转显著相关</h3>
+            <p>
+              Mantel 检验中，Temperature（r = 0.45）、pH（r = 0.40）和 Conductivity
+              （r = 0.27）最突出；db-RDA 整体解释 41.4% 的群落变异。
+            </p>
+            <a href="assets/fig5_environment_mantel.svg" target="_blank">查看 Mantel 图</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section workflow-section" id="workflow">
+        <div class="section-heading compact">
+          <p class="eyebrow">REUSABLE SKILL</p>
+          <h2>先建立工作流，再用工作流驱动交付</h2>
+          <p>
+            仓库内保留了自定义 SKILL、统计规则、证据边界、实际执行脚本和调用记录。
+          </p>
+        </div>
+
+        <div class="workflow-board">
+          <div class="workflow-step">
+            <span>01</span>
+            <h3>定义研究问题</h3>
+            <p>锁定生境差异、环境驱动和修复监测候选指标；预先标记混杂与因果边界。</p>
+          </div>
+          <div class="workflow-arrow" aria-hidden="true">→</div>
+          <div class="workflow-step emphasized">
+            <span>02</span>
+            <h3>沉淀 SKILL</h3>
+            <p>
+              <code>skills/soil-remediation-microbiome-diagnostics/SKILL.md</code>
+              规定输入、方法、质控、输出和措辞。
+            </p>
+          </div>
+          <div class="workflow-arrow" aria-hidden="true">→</div>
+          <div class="workflow-step">
+            <span>03</span>
+            <h3>调用与计算</h3>
+            <p>实际运行工作流脚本，生成可审计的 CSV、JSON、SVG 和 PNG。</p>
+          </div>
+          <div class="workflow-arrow" aria-hidden="true">→</div>
+          <div class="workflow-step">
+            <span>04</span>
+            <h3>证据与发布</h3>
+            <p>按证据等级解释结果，组织为响应式交互网页并准备 GitHub Pages 发布。</p>
+          </div>
+        </div>
+
+        <div class="command-card">
+          <div class="command-top">
+            <span class="dot red"></span><span class="dot amber"></span
+            ><span class="dot green"></span>
+            <span class="command-title">实际调用命令</span>
+          </div>
+          <pre><code>python skills/soil-remediation-microbiome-diagnostics/scripts/run_diagnostics.py</code></pre>
+          <div class="command-meta">
+            <span>固定随机种子 20261219</span>
+            <span>999 次置换</span>
+            <span>BH-FDR</span>
+            <span>无替换稀疏化深度 5,900</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dashboard-section" id="dashboard">
+        <div class="section-heading compact">
+          <p class="eyebrow">INTERACTIVE RESULTS</p>
+          <h2>交互查看关键统计结果</h2>
+          <p>悬停、筛选和切换变量；所有图表均由同一份可复现 JSON 结果实时绘制。</p>
+        </div>
+
+        <div class="tab-shell">
+          <div class="tab-list" role="tablist" aria-label="交互结果">
+            <button class="tab-button active" data-tab="pcoa" role="tab">
+              β 多样性
+            </button>
+            <button class="tab-button" data-tab="alpha" role="tab">
+              Alpha 多样性
+            </button>
+            <button class="tab-button" data-tab="composition" role="tab">
+              群落组成
+            </button>
+            <button class="tab-button" data-tab="mantel" role="tab">
+              环境关联
+            </button>
+            <button class="tab-button" data-tab="taxa" role="tab">
+              差异类群
+            </button>
+          </div>
+
+          <div class="tab-panel active" data-panel="pcoa">
+            <div class="panel-toolbar">
+              <div class="control-group">
+                <span>颜色变量</span>
+                <select id="pcoaColor">
+                  <option value="Group">生境组</option>
+                  <option value="Conductivity">电导率 Conductivity</option>
+                  <option value="Temperature">温度 Temperature</option>
+                  <option value="pH">pH</option>
+                </select>
+              </div>
+              <div class="group-checks" id="pcoaGroupChecks" aria-label="筛选生境组"></div>
+            </div>
+            <div id="pcoaPlot" class="plot plot-tall" aria-label="PCoA 交互图"></div>
+            <p class="plot-note">
+              PCoA1 与 PCoA2 分别解释 15.6% 和 12.5% 的 Bray-Curtis 变异。悬停查看样本环境值。
+            </p>
+          </div>
+
+          <div class="tab-panel" data-panel="alpha">
+            <div class="panel-toolbar">
+              <div class="control-group">
+                <span>多样性指标</span>
+                <select id="alphaMetric">
+                  <option value="Observed">Observed richness</option>
+                  <option value="Shannon">Shannon</option>
+                  <option value="Simpson">Simpson</option>
+                  <option value="Pielou">Pielou evenness</option>
+                </select>
+              </div>
+              <div class="stat-chip" id="alphaStat"></div>
+            </div>
+            <div id="alphaPlot" class="plot" aria-label="Alpha 多样性交互图"></div>
+          </div>
+
+          <div class="tab-panel" data-panel="composition">
+            <div class="panel-toolbar">
+              <div class="control-group">
+                <span>分类层级</span>
+                <select id="compositionLevel">
+                  <option value="phylum">门 Phylum</option>
+                  <option value="genus">属 Genus</option>
+                </select>
+              </div>
+              <span class="stat-chip">组均值 · 稀疏化相对丰度</span>
+            </div>
+            <div id="compositionPlot" class="plot plot-tall" aria-label="群落组成交互图"></div>
+          </div>
+
+          <div class="tab-panel" data-panel="mantel">
+            <div id="mantelPlot" class="plot plot-tall" aria-label="Mantel 交互图"></div>
+            <p class="plot-note">
+              紫色表示 BH-FDR &lt; 0.05；环境距离基于标准化变量的欧氏距离，群落距离为
+              Bray-Curtis，置换次数 999。
+            </p>
+          </div>
+
+          <div class="tab-panel" data-panel="taxa">
+            <div class="panel-toolbar">
+              <div class="control-group">
+                <span>分类层级</span>
+                <select id="taxaLevel">
+                  <option value="genus">属 Genus</option>
+                  <option value="phylum">门 Phylum</option>
+                </select>
+              </div>
+              <label class="search-box">
+                <span class="sr-only">搜索类群</span>
+                <input id="taxaSearch" type="search" placeholder="搜索类群名称…" />
+              </label>
+              <div class="stat-chip" id="taxaCount"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="taxaTable">
+                <thead>
+                  <tr>
+                    <th>类群</th>
+                    <th>富集组</th>
+                    <th>效应幅度</th>
+                    <th>均值丰度</th>
+                    <th>Kruskal H</th>
+                    <th>FDR</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gallery-section">
+        <div class="section-heading compact">
+          <p class="eyebrow">PUBLICATION-READY FIGURES</p>
+          <h2>六张分析图</h2>
+          <p>所有图都保存为 SVG 和 PNG，可单独下载并复现。</p>
+        </div>
+        <div class="figure-grid">
+          <figure class="figure-card wide">
+            <img
+              src="assets/fig1_alpha_diversity.svg"
+              alt="三类湿地土壤 Alpha 多样性箱线图"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Fig. 1</strong> Alpha 多样性：丰富度差异显著，Shannon、Simpson
+              与 Pielou 未达到显著。
+            </figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img
+              src="assets/fig2_phylum_composition.svg"
+              alt="三类湿地土壤门水平组成堆叠图"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Fig. 2</strong> 门水平组成：Proteobacteria 在 CW 最高，Acidobacteria
+              在 IW 更高，Bacteroidetes 在 TW 更突出。
+            </figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img
+              src="assets/fig3_beta_pcoa.svg"
+              alt="Bray-Curtis PCoA 散点图"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Fig. 3</strong> PCoA：三组群落结构显著分离，同时 PERMDISP
+              提示组内离散度不同。
+            </figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img
+              src="assets/fig4_differential_genera.svg"
+              alt="属水平差异类群效应幅度图"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Fig. 4</strong> 差异属：按组均值极差排序，颜色表示富集生境。
+            </figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img
+              src="assets/fig5_environment_mantel.svg"
+              alt="环境变量 Mantel 关联条形图"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Fig. 5</strong> Mantel 检验：温度、pH、电导率等环境距离与群落周转相关。
+            </figcaption>
+          </figure>
+          <figure class="figure-card wide">
+            <img
+              src="assets/fig6_db_rda.svg"
+              alt="距离冗余分析 db-RDA 排序图"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Fig. 6</strong> db-RDA：9 个环境变量解释 41.4%
+              的群落变异；箭头表示相关方向，不代表独立因果效应。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section evidence-section" id="evidence">
+        <div class="evidence-copy">
+          <p class="eyebrow">EVIDENCE BOUNDARIES</p>
+          <h2>哪些话可以说，哪些话不能说</h2>
+          <p>
+            这个项目面向土壤修复专业，但公开数据是观察性湿地土壤调查，不含污染物去除量、
+            修复处理或时间序列。因此它适合建立“监测指标筛查与生态诊断”工作流，
+            不能替代修复效果验证。
+          </p>
+        </div>
+        <div class="evidence-grid">
+          <article class="evidence-card allowed">
+            <span class="evidence-icon">✓</span>
+            <h3>支持的表述</h3>
+            <ul>
+              <li>三类湿地土壤的微生物群落结构存在显著差异。</li>
+              <li>某些门、属在特定生境中相对富集。</li>
+              <li>温度、pH、电导率等环境距离与群落周转相关。</li>
+              <li>Pedobacter、Bryobacter 等可作为候选监测类群继续验证。</li>
+            </ul>
+          </article>
+          <article class="evidence-card limited">
+            <span class="evidence-icon">!</span>
+            <h3>必须限制的表述</h3>
+            <ul>
+              <li>盐度与生境组完全混杂，不能单独声称“盐度造成”群落差异。</li>
+              <li>PERMDISP 显著，PERMANOVA 不能单独证明组中心位置不同。</li>
+              <li>TOC 与 TN 高度共线（ρ = 0.955），不能把它们当独立驱动。</li>
+              <li>16S 相对丰度不能直接证明金属去除或代谢功能。</li>
+            </ul>
+          </article>
+        </div>
+        <div class="future-box">
+          <div>
+            <p class="card-kicker">迁移到本人土壤修复课题</p>
+            <h3>将同一 SKILL 切换到真实处理实验</h3>
+          </div>
+          <ol>
+            <li>用处理组、污染梯度、修复剂、时间和区组替换现有生境元数据。</li>
+            <li>保留重金属有效态/总量、pH、EC、有机质和植物指标作为直接端点。</li>
+            <li>若采用随机区组或重复采样，在 PERMANOVA 和 db-RDA 中加入相应设计项。</li>
+            <li>将微生物响应与化学去除率联合分析，再判断修复是否有效。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section reproduce-section" id="reproduce">
+        <div class="section-heading compact">
+          <p class="eyebrow">REPRODUCIBILITY</p>
+          <h2>从原始数据到网页的可审计链条</h2>
+        </div>
+        <div class="reproduce-grid">
+          <article class="repo-card">
+            <span>01</span>
+            <h3>SKILL 定义</h3>
+            <code>skills/soil-remediation-microbiome-diagnostics/SKILL.md</code>
+            <p>输入契约、8 步流程、统计规则、质量门槛和输出规范。</p>
+          </article>
+          <article class="repo-card">
+            <span>02</span>
+            <h3>原始数据与溯源</h3>
+            <code>data/raw/*.RData</code>
+            <p>与官方 microeco 教程固定版本一致；相关论文为 An et al. 2019。</p>
+          </article>
+          <article class="repo-card">
+            <span>03</span>
+            <h3>分析脚本</h3>
+            <code>skills/.../scripts/run_diagnostics.py</code>
+            <p>完整计算、统计检验、图表和数据 JSON 生成。</p>
+          </article>
+          <article class="repo-card">
+            <span>04</span>
+            <h3>结果与网站</h3>
+            <code>analysis/results/ · docs/</code>
+            <p>CSV/JSON/SVG/PNG 结果与响应式 GitHub Pages 网页。</p>
+          </article>
+        </div>
+        <div class="citation-card">
+          <h3>数据来源</h3>
+          <p>
+            An J, Liu C, Wang Q, Yao M, Rui J, Zhang S, Li X.
+            <em>Soil bacterial community structure in Chinese wetlands.</em>
+            Geoderma 337 (2019): 290–299.
+          </p>
+          <a
+            href="https://doi.org/10.1016/j.geoderma.2018.09.035"
+            target="_blank"
+            rel="noreferrer"
+            >DOI: 10.1016/j.geoderma.2018.09.035</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Soil Microbiome Diagnostics</strong>
+        <p>AI4S 数据分析与可视化项目 · 从可复用 SKILL 到可验证的土壤生态结论。</p>
+      </div>
+      <a href="#top">返回顶部 ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "project_title": "湿地土壤微生物群落诊断：从盐渍化/生境差异到生态恢复监测",
+  "files": {
+    "otu_table": "data/raw/otu_table_16S.RData",
+    "sample_metadata": "data/raw/sample_info_16S.RData",
+    "taxonomy": "data/raw/taxonomy_table_16S.RData",
+    "environment": "data/raw/env_data_16S.RData"
+  },
+  "columns": {
+    "sample_id": "SampleID",
+    "group": "Group",
+    "region_type": "Type",
+    "salinity": "Saline"
+  },
+  "preprocessing": {
+    "kingdoms": ["k__Bacteria", "k__Archaea"],
+    "min_total_relative_abundance": 0.0001,
+    "min_occurrence_fraction": 0.1,
+    "rarefaction_depth": 5900,
+    "seed": 20261219
+  },
+  "analysis": {
+    "permutations": 999,
+    "min_taxon_mean_proportion": 0.001,
+    "environment_columns": [
+      "Altitude",
+      "Temperature",
+      "Precipitation",
+      "TOC",
+      "NH4",
+      "NO3",
+      "pH",
+      "Conductivity",
+      "TN"
+    ],
+    "alpha_metrics": ["Observed", "Shannon", "Simpson", "Pielou"]
+  },
+  "outputs": {
+    "results_dir": "analysis/results",
+    "docs_data_dir": "docs/data"
+  }
+}

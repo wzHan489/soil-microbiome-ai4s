@@ -1,0 +1,14 @@
+{
+  "test": "distance-based RDA on positive PCoA axes",
+  "samples": 90,
+  "predictors": 9,
+  "permutations": 999,
+  "r2": 0.41415776001905874,
+  "adjusted_r2": 0.34825050802120283,
+  "pseudo_f": 6.283948237327999,
+  "p_value": 0.001,
+  "axis_explained_fraction_of_fitted": {
+    "axis1": 0.34852045914491986,
+    "axis2": 0.2641119284571446
+  }
+}

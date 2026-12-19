@@ -1,0 +1,10 @@
+﻿variable,mantel_r,p_value,permutations,distance_metric_community,distance_metric_environment,fdr
+Temperature,0.4451915745362302,0.001,999,Bray-Curtis,Euclidean (standardized),0.0015000000000000002
+pH,0.40257814820163684,0.001,999,Bray-Curtis,Euclidean (standardized),0.0015000000000000002
+Conductivity,0.2667922323897777,0.001,999,Bray-Curtis,Euclidean (standardized),0.0015000000000000002
+Precipitation,0.24993190362570253,0.001,999,Bray-Curtis,Euclidean (standardized),0.0015000000000000002
+Altitude,0.2160346386011821,0.001,999,Bray-Curtis,Euclidean (standardized),0.0015000000000000002
+TN,0.15206008060655363,0.002,999,Bray-Curtis,Euclidean (standardized),0.0025714285714285717
+TOC,0.1500469370319654,0.001,999,Bray-Curtis,Euclidean (standardized),0.0015000000000000002
+NO3,0.08980634076240429,0.015,999,Bray-Curtis,Euclidean (standardized),0.016875
+NH4,-0.06688585728846748,0.946,999,Bray-Curtis,Euclidean (standardized),0.946
